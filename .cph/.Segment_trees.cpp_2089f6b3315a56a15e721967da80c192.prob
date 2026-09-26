@@ -1,0 +1,1 @@
+{"name":"Local: Segment_trees","url":"e:\\vscode\\namewise\\Segment_trees.cpp","tests":[{"id":1711882368335,"input":"10\n0 34 8 32 18 5 94 3 44 2","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Segment_trees.cpp","group":"local","local":true}

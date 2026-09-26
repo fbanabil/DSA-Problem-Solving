@@ -1,0 +1,1 @@
+{"name":"Local: fibonacci","url":"e:\\vscode\\namewise\\fibonacci.cpp","tests":[{"id":1695491703350,"input":"3","output":"2"},{"id":1695491745634,"input":"6","output":"8"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\fibonacci.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: 2004083_D","url":"e:\\vscode\\namewise\\2004083_D.cpp","tests":[{"id":1699348921720,"input":"6\n3 34 4 12 5 2\n30","output":"0"},{"id":1699349172811,"input":"6\n3 34 4 12 5 2\n9","output":"1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\2004083_D.cpp","group":"local","local":true}

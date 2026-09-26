@@ -1,0 +1,1 @@
+{"name":"Local: findpattern","url":"e:\\vscode\\namewise\\findpattern.cpp","tests":[{"id":1685192464440,"input":"3\nababab ab\naaaaa bbb\naafafaasf aaf","output":"3\n1 3 5\n\nNot Found\n\n1\n1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\findpattern.cpp","group":"local","local":true}

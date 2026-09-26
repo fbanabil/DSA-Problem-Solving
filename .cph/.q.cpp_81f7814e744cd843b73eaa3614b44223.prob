@@ -1,0 +1,1 @@
+{"name":"Local: q","url":"e:\\vscode\\namewise\\q.cpp","tests":[{"id":1699329960444,"input":"5\n2 5 3 4 7","output":"2 3 4 5 7"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\q.cpp","group":"local","local":true}

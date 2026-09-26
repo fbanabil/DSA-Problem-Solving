@@ -1,0 +1,1 @@
+{"name":"Local: LSC","url":"e:\\vscode\\namewise\\LSC.cpp","tests":[{"id":1721481851459,"input":"1\n4 5\naxyb\nabyxb","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\LSC.cpp","group":"local","local":true}

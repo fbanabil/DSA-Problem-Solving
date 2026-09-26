@@ -1,0 +1,1 @@
+{"name":"Local: e","url":"d:\\namewise\\namewise\\e.cpp","tests":[{"id":1731154308318,"input":"3\n1 1\n2 2 \n10 2\n","output":"Case 1: Evenius\nCase 2: Oddius\nCase 3: Oddius\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\namewise\\namewise\\e.cpp","group":"local","local":true}

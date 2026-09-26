@@ -1,0 +1,1 @@
+{"name":"Local: LCS","url":"e:\\vscode\\namewise\\LCS.cpp","tests":[{"id":1721482605951,"input":"1\n4 5\naxyb\nabyxb","output":""},{"id":1721484653049,"input":"1\n2 5\naa\nxayaz","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\LCS.cpp","group":"local","local":true}

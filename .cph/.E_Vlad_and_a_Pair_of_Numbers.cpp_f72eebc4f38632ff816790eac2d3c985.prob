@@ -1,0 +1,1 @@
+{"name":"Local: E_Vlad_and_a_Pair_of_Numbers","url":"e:\\vscode\\namewise\\E_Vlad_and_a_Pair_of_Numbers.cpp","tests":[{"id":1684489953606,"input":"6\n2\n5\n10\n6\n18\n36","output":"3 1\n-1\n15 5\n-1\n27 9\n54 18"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\E_Vlad_and_a_Pair_of_Numbers.cpp","group":"local","local":true}

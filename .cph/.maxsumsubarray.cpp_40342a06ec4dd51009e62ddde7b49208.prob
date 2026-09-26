@@ -1,0 +1,1 @@
+{"name":"Local: maxsumsubarray","url":"e:\\vscode\\namewise\\maxsumsubarray.cpp","tests":[{"id":1696099655050,"input":"7\n2 -4 1 9 -6 7  3","output":"14"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\maxsumsubarray.cpp","group":"local","local":true}

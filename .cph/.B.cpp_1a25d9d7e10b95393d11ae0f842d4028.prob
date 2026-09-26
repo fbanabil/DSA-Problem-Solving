@@ -1,0 +1,1 @@
+{"name":"Local: B","url":"d:\\namewise\\namewise\\B.cpp","tests":[{"id":1761218689964,"input":"4 3\n1 2\n1 3\n2 3\n","output":"3"},{"id":1761221502780,"input":"4 2\n1 2\n1 3","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\namewise\\namewise\\B.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Queen","url":"e:\\vscode\\namewise\\Queen.cpp","tests":[{"id":1695492936380,"input":"4","output":"0 Q 0 0 \n0 0 0 Q \nQ 0 0 0 \n0 0 Q 0"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Queen.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Task-1_DFS","url":"e:\\vscode\\namewise\\Task-1_DFS.cpp","tests":[{"id":1700353467424,"input":"6 8\n1 2\n1 3\n2 4\n2 5\n3 5\n4 5\n4 6\n5 6","output":"1 2 4 5 3 6"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Task-1_DFS.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Power","url":"e:\\vscode\\namewise\\Power.cpp","tests":[{"id":1696099926961,"input":"3 2","output":"9"},{"id":1696099929898,"input":"5 3","output":"125"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Power.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Cesar_cipher","url":"d:\\namewise\\namewise\\Cesar_cipher.py","tests":[{"id":1751119086548,"input":"abcdef\n5","output":""},{"id":1751119106166,"input":"AZTu\n5","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\namewise\\namewise\\Cesar_cipher.py","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Strongly_connected(kosaraju)","url":"e:\\vscode\\namewise\\Strongly_connected(kosaraju).cpp","tests":[{"id":1721731425410,"input":"4 4\n1 2\n2 3\n3 1\n3 4","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Strongly_connected(kosaraju).cpp","group":"local","local":true}

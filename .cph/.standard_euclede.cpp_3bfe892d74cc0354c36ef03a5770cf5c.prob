@@ -1,0 +1,1 @@
+{"name":"Local: standard_euclede","url":"e:\\vscode\\namewise\\standard_euclede.cpp","tests":[{"id":1711294794175,"input":"18 12","output":"1 -1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\standard_euclede.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: Permutation","url":"e:\\vscode\\namewise\\Permutation.cpp","tests":[{"id":1695491934439,"input":"abc","output":"abc acb bac bca cba cab"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\Permutation.cpp","group":"local","local":true}

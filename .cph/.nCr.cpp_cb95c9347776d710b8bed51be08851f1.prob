@@ -1,0 +1,1 @@
+{"name":"Local: nCr","url":"e:\\vscode\\namewise\\nCr.cpp","tests":[{"id":1711531744131,"input":"3\n5 0\n5 1\n5 2","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\nCr.cpp","group":"local","local":true}

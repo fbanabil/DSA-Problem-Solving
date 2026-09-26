@@ -1,0 +1,1 @@
+{"name":"Local: 128","url":"d:\\namewise\\namewise\\128.longest-consecutive-sequence.cpp","tests":[{"id":1773476881556,"input":"5\n1 2 6 7 8","output":"3"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\namewise\\namewise\\128.longest-consecutive-sequence.cpp","group":"local","local":true}

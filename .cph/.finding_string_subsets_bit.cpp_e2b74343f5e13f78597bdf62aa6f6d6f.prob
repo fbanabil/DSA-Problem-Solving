@@ -1,0 +1,1 @@
+{"name":"Local: finding_string_subsets_bit","url":"e:\\vscode\\namewise\\finding_string_subsets_bit.cpp","tests":[{"id":1710756238382,"input":"abc","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\vscode\\namewise\\finding_string_subsets_bit.cpp","group":"local","local":true}
