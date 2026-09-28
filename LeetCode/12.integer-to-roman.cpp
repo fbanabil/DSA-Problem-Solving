@@ -10,6 +10,7 @@ typedef long long ll;
 
 // @lc code=start
 class Solution {
+    int pr=0;
     unordered_map<int, string> mp = {
             {1, "I"},
             {5, "V"},
@@ -24,31 +25,49 @@ class Solution {
 
     pair<string,int> toRom(int p)
     {
-        cout<<p<<" ";
-        for(int i=0;i<v.size();i++)
+        for(int i=pr;i<v.size();i++)
         {
             if(v[i]<=p)
             {
-                string s=mp[v[i]];
-                int pp=p-v[i];
-                cout<<"A "<<s<<" "<<pp<<"\n";
                 return {mp[v[i]],p-v[i]};
             }
-            else if(i+1<v.size() && (v[i]-v[i+1])<=p && v[i]-v[i+1]!=v[i+1])
-            {
-                string s=mp[v[i+1]]+mp[v[i]];
-                int pp=p-(v[i]-v[i+1]);
-                cout<<"B "<<s<<" "<<pp<<"\n";
-                return {mp[v[i+1]]+mp[v[i]],p-(v[i]-v[i+1])};
-            }
+            else pr++;
         }
 
         return {"",0};
     }
 
+    
+    bool isTens(int p)
+    {
+        for(int i=0;i<4;i++) if(pow(10,i)==p) return true;
+        return false;
+    }
+
+
+    void createRules()
+    {
+        int n=v.size();
+        for(int i=0;i<n;i++)
+        {
+            for(int j=i+1;j<i+3 && j<v.size();j++)
+            {
+                if(isTens(v[j]))
+                {
+                    mp[(v[i]-v[j])]=mp[v[j]]+mp[v[i]];
+                    v.push_back((v[i]-v[j]));
+                }
+            }
+        }
+        sort(v.begin(),v.end(),greater<int>());
+    }
+
+
 public:
     string intToRoman(int num) {
         string ans="";
+        createRules();
+        for(auto i:v) cout<<i<<" "<<mp[i]<<"\n";
         while(num>0)
         {
             pair<string,int> pr=toRom(num);
