@@ -25,7 +25,7 @@ class Solution {
                 ss="";
             } 
         }
-        if(ss.length()>0) ans=ss+" "+ans;
+        if(ss.length()>0) ans.length()>0? ans=ss+" "+ans : ans=ss;
     }
 
 

@@ -10,15 +10,20 @@ typedef long long ll;
  
 // @lc code=start
 class Solution {
-    bool isConPer(const string &s, unordered_map<string,int> &mp, int ws)
+    bool isConPer(string &s, unordered_map<string,int> &mp, int ws,int l,int h)
     {
+        // cout<<l<<" "<<h<<"\n";
         unordered_map<string,int> mm;
-        for(int i = 0; i < s.size(); i += ws)
+        string ss="";
+        for(int i=l;i<=h;i++)
         {
-            string ss = s.substr(i, ws);
+            ss.push_back(s[i]);
+            // cout<<ss.length()<<"\n";
+            if(ss.length()<ws) continue;
             if(!mp.count(ss)) return false;
             mm[ss]++;
-            if(mm[ss] > mp[ss]) return false;
+            if(mp[ss]-mm[ss]<0) return false; 
+            ss="";
         }
 
         return true;
@@ -37,17 +42,14 @@ public:
 
         if(tot>s.size()) return ans;
 
-        for(int i=0;i+tot<=s.size();i++)
+        int l=0,h=0;
+        while((h+1)-l+1<=tot) h++;
+        while(h<s.length())
         {
-            string ss = s.substr(i,tot);
-            if(checked.count(ss))
-            {
-                if(checked[ss]) ans.push_back(i);
-                continue;
-            }
-            bool valid=isConPer(ss,mp,ws);
-            checked[ss]=valid;
-            if(valid) ans.push_back(i);
+            bool b=isConPer(s,mp,ws,l,h);
+            if(b) ans.push_back(l);
+            h++;
+            l++;
         }
 
         return ans;
