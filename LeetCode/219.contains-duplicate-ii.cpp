@@ -13,10 +13,10 @@ class Solution {
 public:
     bool containsNearbyDuplicate(vector<int>& nums, int k) 
     {
-        vector<int> last(nums.size(),-1);
+        unordered_map<int,int> last;
         for(int i=0;i<nums.size();i++)
         {
-            if(last[nums[i]]==-1) last[nums[i]]=i;
+            if(!last.count(nums[i])) last[nums[i]]=i;
             else
             {
                 if(i-last[nums[i]]<=k) return true;
