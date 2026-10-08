@@ -13,6 +13,7 @@ class Solution {
 
     int to_int(char c)
     {
+        if(isupper(c)) return c-'A';
         return c-'a';
     }
 
@@ -23,15 +24,18 @@ public:
         vector<int> need(26,0),cntr(26,0);
         int tot=0;
 
+        if(n2==0 || n1==0) return "";
+
         for(int i=0;i<n2;i++) need[to_int(t[i])]++;
-        int L=0,H=0,mx=10000000;
+        int L=0,H=0,mx=INT_MAX;
         int l=0,h=0;
+
         while(l<=h && h<n1 && l<n1)
         {
             while(h<n1)
             {
                 if(need[to_int(s[h])]) cntr[to_int(s[h])]++;
-                if(cntr[to_int(s[h])] == need[to_int(s[h])]) tot++;                
+                if(need[to_int(s[h])] && cntr[to_int(s[h])] == need[to_int(s[h])]) tot++;                
                 if(tot==n2) break;
                 h++;
             }
@@ -47,6 +51,7 @@ public:
                 {
                     cntr[to_int(s[l])]--;
                 }
+                l++;
             }
 
             if(mx>h-l+1)
@@ -54,7 +59,24 @@ public:
                 mx=h-l+1;
                 L=l;
                 H=h;
+                cout<<l<<" "<<h<<"\n";
             }
+            cntr[to_int(s[l])]--;
+            tot--;
+            l++;
+            while(l<=h)
+            {
+                if(need[to_int(s[l])] && cntr[to_int(s[l])]==need[to_int(s[l])])
+                {
+                    break;
+                }
+                else if(need[to_int(s[l])])
+                {
+                    cntr[to_int(s[l])]--;
+                }
+                l++;
+            }
+            
         }
         for(int i=L;i<=H;i++) ans+=s[i];
         return ans;
