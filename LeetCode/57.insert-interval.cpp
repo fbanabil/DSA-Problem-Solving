@@ -10,41 +10,41 @@ typedef long long ll;
  
 // @lc code=start
 class Solution {
+
+    static bool comp(const vector<int> &a,const vector<int> &b)
+    {
+        return a[1]>b[1];
+    }
+
 public:
     vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {
         int n1=intervals.size();
         vector<vector<int>> ans;
               
         intervals.push_back(newInterval);
-        sort(intervals.begin(),intervals.end());
+        sort(intervals.begin(),intervals.end(),comp);
 
-        for(int i=0;i<=n1;i++)
+        // for(auto i:intervals) cout<<i[0]<<" "<<i[1]<<'\n';
+        if(intervals.size()==1) return intervals;
+
+        vector<int> present=intervals[0];
+        for(int i=1;i<=n1;i++)
         {
-            if(i==n1 ||intervals[i][1]>=intervals[i+1][0])
+            if(intervals[i][1]>=present[0]) 
             {
-                int l=-1,j=i+1;
-                while(j<=n1)
-                {
-                    if(max(intervals[i][1],newInterval[1])<=intervals[j][1]) 
-                    {
-                        l=j;
-                        break;
-                    }
-                }
-                if(l==-1) 
-                {
-                    ans.push_back(intervals[i]);
-                    i=n1+1;
-                }
-                else
-                {
-                    ans.push_back({intervals[i][0],intervals[l][1]});
-                    i=j;
-                }
+                present[0]=min(present[0],intervals[i][0]);
+                present[1]=max(present[1],intervals[i][1]);
+                if(i==n1) ans.push_back(present);
             }
-            else ans.push_back(intervals[i]);
+            else
+            {
+                ans.push_back(present);
+                present=intervals[i];
+                if(i==n1) ans.push_back(present);
+            }
         }
-        return ans;    
+        reverse(ans.begin(), ans.end());
+        return ans;
     }
 };
 // @lc code=end

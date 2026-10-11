@@ -11,7 +11,7 @@ typedef long long ll;
 // @lc code=start
 class Solution {
 
-    int to_int(char c)
+    int to_int(char &c)
     {
         if(isupper(c)) return 26+c-'A';
         return c-'a';
@@ -22,6 +22,7 @@ public:
     {
         int n1=s.length(),n2=t.length();
         string ans="";
+
         vector<int> need(52,0),cntr(52,0);
         int tot=0;
 
@@ -30,6 +31,7 @@ public:
         for(int i=0;i<n2;i++) need[to_int(t[i])]++;
         int L=0,H=0,mx=INT_MAX;
         int l=0,h=0;
+
         bool f=false;
 
 
@@ -42,11 +44,12 @@ public:
                 if(tot==n2) break;
                 h++;
             }
+            
             if(h>=n1) break;
 
             while(l<=h)
             {
-                if(need[to_int(s[l])] && cntr[to_int(s[l])]==need[to_int(s[l])])
+                if(need[to_int(s[l])] && cntr[to_int(s[l])]<=need[to_int(s[l])])
                 {
                     break;
                 }
@@ -71,7 +74,7 @@ public:
 
             while(l<=h)
             {
-                if(need[to_int(s[l])] && cntr[to_int(s[l])]==need[to_int(s[l])])
+                if(need[to_int(s[l])] && cntr[to_int(s[l])]<=need[to_int(s[l])])
                 {
                     break;
                 }

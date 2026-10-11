@@ -53,7 +53,7 @@ public:
                 }
             }
         }
+        neighbourCount.clear();
     }
 };
 // @lc code=end
-
