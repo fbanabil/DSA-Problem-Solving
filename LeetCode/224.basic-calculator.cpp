@@ -11,9 +11,9 @@ typedef long long ll;
 // @lc code=start
 class Solution {
 
-    int calc(char &op, int num, int &ans)
+    int calc(string &op, int num, int &ans)
     {
-        if(op=='-') return ans-num;
+        if(op[0]=='-') return ans-num;
         return ans+num;
     }
 
@@ -31,10 +31,12 @@ class Solution {
     
 
 public:
-    int calculate(string &s) {
+    int calculate(string s) {
         int ans=0, n=s.length();
         string sp="";
         vector<string> st;
+        int neg=0;
+        if(s[0]!='-') st.push_back("+");
 
         for(int i=0;i<n;i++)
         {
@@ -52,7 +54,14 @@ public:
                     st.pop_back();
                     string ss="";
                     ss+=s[i];
-                    st.push_back(mediate(q,ss));
+                    string qq=mediate(q,ss);
+                    if(neg)
+                    {
+                        if(qq=="+") qq="-";
+                        else qq="+";
+                    } 
+                    st.push_back(qq);
+                    
                 }
                 else
                 {
@@ -68,6 +77,10 @@ public:
                     st.push_back(sp);
                     sp="";
                 }
+                if(s[i]=='(' && st.size()!=0 && st.back()=="-")
+                {
+                    neg = neg^1;
+                }
             }
             else
             {
@@ -76,8 +89,11 @@ public:
         }
         if(sp.length()!=0) st.push_back(sp);
 
+        for(int i=0;i<st.size();i++)
+        {
+            if(st[i]=="-" || st[i]=="+") ans=calc(st[i], stoi(st[i+1]),ans);
+        }
     
-        printSt(st);
         return ans;
     }
 };
