@@ -11,9 +11,14 @@ typedef long long ll;
 // @lc code=start
 class Solution {
 
-    int calc(string &op, int num, int &ans)
+    int calc(string &op, int num, int &ans, bool ng)
     {
-        if(op[0]=='-') return ans-num;
+        if(op[0]=='-') 
+        {
+            if(ng) return ans+num;
+            return ans-num;
+        }
+        if(ng) return ans-num;
         return ans+num;
     }
 
@@ -29,13 +34,19 @@ class Solution {
         cout<<"\n";
     }
     
+    bool revert(bool neg)
+    {
+        if(neg) return false;
+        return true;
+    }
 
 public:
-    int calculate(string s) {
+    int calculate(string &s) {
         int ans=0, n=s.length();
         string sp="";
         vector<string> st;
-        int neg=0;
+        vector<bool> neg(n,false);
+
         if(s[0]!='-') st.push_back("+");
 
         for(int i=0;i<n;i++)
@@ -54,14 +65,7 @@ public:
                     st.pop_back();
                     string ss="";
                     ss+=s[i];
-                    string qq=mediate(q,ss);
-                    if(neg)
-                    {
-                        if(qq=="+") qq="-";
-                        else qq="+";
-                    } 
-                    st.push_back(qq);
-                    
+                    st.push_back(mediate(q,ss));
                 }
                 else
                 {
@@ -77,10 +81,6 @@ public:
                     st.push_back(sp);
                     sp="";
                 }
-                if(s[i]=='(' && st.size()!=0 && st.back()=="-")
-                {
-                    neg = neg^1;
-                }
             }
             else
             {
@@ -88,10 +88,33 @@ public:
             }
         }
         if(sp.length()!=0) st.push_back(sp);
+        printSt(st);
 
+
+
+
+        vector<int> st1;
+        unordered_map<int,int> brs;
+        for(int i=0;i<n;i++)
+        {
+            if(s[i]=='(') st1.push_back(i);
+            else if(s[i]==')')
+            {
+                brs[st1.back()]=i;
+                neg[st1.back()]=true;
+                neg[i]=true;
+                st1.pop_back();
+            }
+        }
+
+
+
+
+        bool ng=false;
         for(int i=0;i<st.size();i++)
         {
-            if(st[i]=="-" || st[i]=="+") ans=calc(st[i], stoi(st[i+1]),ans);
+            if(neg[i]) revert(ng);
+            if(st[i]=="-" || st[i]=="+") ans=calc(st[i], stoi(st[i+1]),ans,ng);
         }
     
         return ans;
