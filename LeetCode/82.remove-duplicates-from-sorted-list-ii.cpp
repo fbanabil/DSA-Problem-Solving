@@ -31,39 +31,39 @@ struct ListNode {
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        ListNode* node=head,* lastNode=nullptr;
-        unordered_map<int,int> mp;
-
-        while(node!=nullptr)
-        {
-            mp[node->val]++;
-            node=node->next;
-        }
-
+        ListNode* node=head,* lastnode=nullptr;
         node=head;
 
         while(node!=nullptr)
         {
-            if(mp[node->val]>1)
+            if(node->next!=nullptr && node->val==node->next->val) 
             {
-                if(lastNode==nullptr)
+                while(node->next!=nullptr && node->val==node->next->val)
                 {
-                    ListNode* toDel=node;
-                    node=node->next;
-                    head=node;
+                    ListNode* toDel=node->next;
+                    node->next=node->next->next;
+                    delete toDel;
+                }
+
+                ListNode* toDel=node;
+                
+                if(lastnode!=nullptr)
+                {
+                    lastnode->next=node->next;
+                    node=lastnode->next;
                     delete toDel;
                 }
                 else
                 {
-                    ListNode* toDel=node;
-                    lastNode->next=node->next;
-                    node=node->next;
+                    head=node->next;
+                    lastnode=nullptr;
+                    node=head;
                     delete toDel;
                 }
             }
-            else
+            else 
             {
-                lastNode=node;
+                lastnode=node;
                 node=node->next;
             }
         }
