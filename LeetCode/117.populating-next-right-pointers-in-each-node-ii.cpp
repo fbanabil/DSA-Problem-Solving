@@ -43,47 +43,40 @@ public:
 */
 
 class Solution {
-    queue<Node*> present;
-    void putChild(Node* x)
+    Node* findNext(Node* x)
     {
-        if(x->left!=nullptr) present.push(x->left);
-        if(x->right!=nullptr) present.push(x->right);
+        if(x->left!=nullptr) return x->left;
+        if(x->right!=nullptr) return x->right;
+        if(x->next!=nullptr) return findNext(x->next);
+        return nullptr;
     }
 
-    void Con()
+    void Con(Node* nd)
     {
-        int n=present.size();
-        Node* temp=nullptr;
-
-        while(n--)
+        if(nd->left!=nullptr)
         {
-            if(temp==nullptr)
+            if(nd->right!=nullptr) nd->left->next=nd->right;
+            else if(nd->next!=nullptr)
             {
-                temp=present.front();
-                present.pop();
-                putChild(temp);
-                continue;
+                nd->left->next=findNext(nd->next);
             }
-
-            Node* x=present.front();
-            present.pop();
-            putChild(x);
-
-            temp->next=x;
-            temp=temp->next;
         }
-        if(!present.empty()) Con();
+        if(nd->right!=nullptr)
+        {
+            if(nd->next!=nullptr)
+            {
+                nd->right->next=findNext(nd->next);
+            }
+        }
+        if(nd->right!=nullptr) Con(nd->right);
+        if(nd->left!=nullptr) Con(nd->left);   
     }
 
 public:
     Node* connect(Node* root) {
         if(root==nullptr) return root;
         Node* ret=root;
-        
-        present.push(root);
-
-        Con();
-
+        Con(root);
         return ret;
     }
 };
