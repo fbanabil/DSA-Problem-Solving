@@ -10,113 +10,119 @@ typedef long long ll;
  
 // @lc code=start
 class Solution {
-
-    int calc(string &op, int num, int &ans, bool ng)
+    unordered_map<int,int> mp;
+    vector<string> tokens;
+    void Tokenize(string &s)
     {
-        if(op[0]=='-') 
+        
+        string ss="";
+        int n=s.length();
+
+        for(int i=0;i<n;i++)
         {
-            if(ng) return ans+num;
-            return ans-num;
+            if(s[i]==' ') 
+            {
+                if(ss.length()>0)
+                {
+                    tokens.push_back(ss);
+                    ss="";
+                }
+                continue;
+            }
+            else if(s[i]=='(' || s[i] == ')' || s[i]=='+' || s[i]=='-')
+            {
+                if(ss.length()>0)
+                {
+                    tokens.push_back(ss);
+                    ss="";
+                }
+                string sp="";
+                sp+=s[i];
+                tokens.push_back(sp);
+            }
+            else ss+=s[i];
         }
-        if(ng) return ans-num;
-        return ans+num;
+        if(ss.length()>0)
+        {
+            tokens.push_back(ss);
+            ss="";
+        }
     }
 
+    bool isOp(string &s) 
+    {
+        if(s[0]=='+' || s[0]=='-') return true;
+        return false;
+    }
+    
     string mediate(string &op1, string &op2)
     {
         if(op1[0]==op2[0]) return "+";
         return "-";
     }
 
-    void printSt(vector<string> st)
+    void put(int l,int h,vector<int> &v,vector<string> &tokens)
     {
-        for(auto i:st) cout<<i<<" "; 
-        cout<<"\n";
-    }
-    
-    bool revert(bool neg)
-    {
-        if(neg) return false;
-        return true;
-    }
-
-public:
-    int calculate(string &s) {
-        int ans=0, n=s.length();
-        string sp="";
-        vector<string> st;
-        vector<bool> neg(n,false);
-
-        if(s[0]!='-') st.push_back("+");
-
-        for(int i=0;i<n;i++)
+        int in=l,toPut=0;
+        string op="+";
+        for(int i=l+1;i<h;i++)
         {
-            if(s[i]=='-' || s[i]=='+')
+            if(isOp(tokens[i]))
             {
-                if(sp.length()!=0)
+                if(op!="*")
                 {
-                    st.push_back(sp);
-                    sp="";
+                    op=mediate(tokens[i],op);
                 }
-
-                if(!st.empty() && (st.back()=="-" || st.back()=="+"))
-                {
-                    string q=st.back();
-                    st.pop_back();
-                    string ss="";
-                    ss+=s[i];
-                    st.push_back(mediate(q,ss));
-                }
-                else
-                {
-                    string ss="";
-                    ss=s[i];
-                    st.push_back(ss);
-                }
-            }
-            else if(s[i]==' ' || s[i]==')' || s[i]=='(')
+                else op=tokens[i];
+                
+            } 
+            else if(tokens[i]=="(")
             {
-                if(sp.length()!=0)
-                {
-                    st.push_back(sp);
-                    sp="";
-                }
+                if(op=="+")toPut+=v[i];
+                else if(op=="-")toPut-=v[i];
+                op="*";
+                i=mp[i];
             }
             else
             {
-                sp+=s[i];
+                if(op=="+") toPut+=stol(tokens[i]);
+                else toPut-=stol(tokens[i]);
+                op="*";
             }
         }
-        if(sp.length()!=0) st.push_back(sp);
-        printSt(st);
+        v[in]=toPut;
+    }
 
 
+public:
+    int calculate(string &s) {
+        int ans=0;
+        s='('+s+')';
+        Tokenize(s);
 
+        int n=tokens.size();
+        vector<int> v(n,0),x;
 
-        vector<int> st1;
-        unordered_map<int,int> brs;
+        stack<int> st;
+        
+
         for(int i=0;i<n;i++)
         {
-            if(s[i]=='(') st1.push_back(i);
-            else if(s[i]==')')
+            if(tokens[i]=="(") st.push(i);
+            else if(tokens[i]==")")
             {
-                brs[st1.back()]=i;
-                neg[st1.back()]=true;
-                neg[i]=true;
-                st1.pop_back();
+                int p=st.top();
+                st.pop();
+                mp[p]=i;
+                x.push_back(p);
             }
         }
 
-
-
-
-        bool ng=false;
-        for(int i=0;i<st.size();i++)
+        for(auto i:x)
         {
-            if(neg[i]) revert(ng);
-            if(st[i]=="-" || st[i]=="+") ans=calc(st[i], stoi(st[i+1]),ans,ng);
+            put(i,mp[i],v,tokens);
         }
-    
+        ans=v[0];
         return ans;
     }
 };
