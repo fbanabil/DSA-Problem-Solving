@@ -10,119 +10,77 @@ typedef long long ll;
  
 // @lc code=start
 class Solution {
-    unordered_map<int,int> mp;
-    vector<string> tokens;
-    void Tokenize(string &s)
-    {
-        
-        string ss="";
-        int n=s.length();
+    unordered_map<int,int> mp,store;
+    vector<int> vv;
 
-        for(int i=0;i<n;i++)
+   void Sum(int index,string &s, long num=0)
+   {
+        int ret=0,last=mp[index];
+        char op='+';
+
+        for(int i=index+1;i<last;i++)
         {
-            if(s[i]==' ') 
+            if(s[i]=='(') 
             {
-                if(ss.length()>0)
-                {
-                    tokens.push_back(ss);
-                    ss="";
-                }
+                if(op=='+') ret+=store[i];
+                else ret-=store[i];
+                i=mp[i];
+                op='*';
+            }
+            else if(isdigit(s[i]))
+            {
+                num=10*num+(s[i]-'0');
+            }
+            else if(s[i]==' ')
+            {
                 continue;
             }
-            else if(s[i]=='(' || s[i] == ')' || s[i]=='+' || s[i]=='-')
+            else if(s[i]=='+' || s[i]=='-')
             {
-                if(ss.length()>0)
+                if(op=='*')
                 {
-                    tokens.push_back(ss);
-                    ss="";
+                    op=s[i];
+                    continue;
                 }
-                string sp="";
-                sp+=s[i];
-                tokens.push_back(sp);
-            }
-            else ss+=s[i];
-        }
-        if(ss.length()>0)
-        {
-            tokens.push_back(ss);
-            ss="";
-        }
-    }
-
-    bool isOp(string &s) 
-    {
-        if(s[0]=='+' || s[0]=='-') return true;
-        return false;
-    }
-    
-    string mediate(string &op1, string &op2)
-    {
-        if(op1[0]==op2[0]) return "+";
-        return "-";
-    }
-
-    void put(int l,int h,vector<int> &v,vector<string> &tokens)
-    {
-        int in=l,toPut=0;
-        string op="+";
-        for(int i=l+1;i<h;i++)
-        {
-            if(isOp(tokens[i]))
-            {
-                if(op!="*")
-                {
-                    op=mediate(tokens[i],op);
-                }
-                else op=tokens[i];
-                
-            } 
-            else if(tokens[i]=="(")
-            {
-                if(op=="+")toPut+=v[i];
-                else if(op=="-")toPut-=v[i];
-                op="*";
-                i=mp[i];
-            }
-            else
-            {
-                if(op=="+") toPut+=stol(tokens[i]);
-                else toPut-=stol(tokens[i]);
-                op="*";
+                if(op=='+')ret+=num;
+                else ret-=num;
+                num=0;
+                op=s[i];
             }
         }
-        v[in]=toPut;
-    }
+        if(op=='+') ret+=num;
+        else ret-=num;
+        store[index]=ret;
+   }
 
 
 public:
     int calculate(string &s) {
         int ans=0;
         s='('+s+')';
-        Tokenize(s);
-
-        int n=tokens.size();
-        vector<int> v(n,0),x;
-
-        stack<int> st;
+        int n=s.length();
+        vector<int> v;
         
-
         for(int i=0;i<n;i++)
         {
-            if(tokens[i]=="(") st.push(i);
-            else if(tokens[i]==")")
+            if(s[i]=='(') v.push_back(i);
+            else if(s[i]==')')
             {
-                int p=st.top();
-                st.pop();
-                mp[p]=i;
-                x.push_back(p);
+                mp[v.back()]=i;
+                vv.push_back(v.back());
+                v.pop_back();
             }
         }
 
-        for(auto i:x)
+
+        for(auto i:vv)
         {
-            put(i,mp[i],v,tokens);
+            Sum(i,s);
+            cout<<i<<" "<<store[i]<<"\n";
         }
-        ans=v[0];
+        
+        ans=store[0];
+
         return ans;
     }
 };
