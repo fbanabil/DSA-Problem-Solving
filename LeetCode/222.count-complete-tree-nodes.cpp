@@ -28,57 +28,33 @@ typedef long long ll;
  * };
  */
 class Solution {
-    int level=0;
-    int cnt=0;
-    void cntLev(TreeNode* root)
+    pair<int,int> cntDepth(TreeNode* node1)
     {
-        if(root==nullptr) return;
-        level++;
-        if(root->left->left!=nullptr) cntLev(root->left);
-        else 
+        TreeNode* node2=node1;
+        int ld=0,rd=0;
+        while(node1!=nullptr)
         {
-            level++;
-            return;
+            ld++;
+            node1=node1->left;
         }
+        while(node2!=nullptr)
+        {
+            rd++;
+            node2=node2->right;
+        }
+        return {ld,rd};
     }
-
-    void cntx(TreeNode* node,int lev=1)
-    {
-        if(node==nullptr) return;
-        if(lev==level-2)
-        {
-            if(node->left!=nullptr) 
-            {
-                if(node->left->left!=nullptr) cnt++;
-                if(node->left->right!=nullptr) cnt++;
-            }
-            if(node->right!=nullptr) 
-            {
-                if(node->right->left!=nullptr) cnt++;
-                if(node->right->right!=nullptr) cnt++;
-            }
-            return;
-        }
-        else if(lev<level-2)
-        {
-            if(node->left!=nullptr) cntx(node->left,lev+1);    
-            if(node->right!=nullptr) cntx(node->right,lev+1);
-        }
-    }
-
-
 
 public:
     int countNodes(TreeNode* root) {
         if(root==nullptr) return 0;
         if(root->left==nullptr && root->right==nullptr) return 1;
-        TreeNode* node=root;
-        cntLev(node);
-        cout<<node->val<<" "<<level<<"\n";
-
-        cntx(root);
-        return cnt+(pow(2,level-1)-1);
+        if(root->left==nullptr || root->right==nullptr) return 2;
+        pair<int,int> d=cntDepth(root);
+        if(d.first==d.second) return pow(2,d.first)-1;
+        return 1+countNodes(root->left)+countNodes(root->right);
     }
+        
 };
 // @lc code=end
 
