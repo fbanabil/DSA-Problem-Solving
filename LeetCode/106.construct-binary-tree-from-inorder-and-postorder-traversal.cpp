@@ -33,7 +33,7 @@ class Solution {
     unordered_map<int,TreeNode*> addr;
 public:
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {   
-        TreeNode* dummy=new TreeNode(300000);
+        TreeNode* dummy=new TreeNode(30000);
         addr[dummy->val]=dummy;
         TreeNode* right=dummy;
 
@@ -41,13 +41,13 @@ public:
 
         while(in>=0 && pos>=0)
         {
-            while(in>=0 && addr.count(inorder[in]))
+            while(in>=0 && addr[inorder[in]])
             {
                 right=addr[inorder[in]];
                 in--;
             }
             if(in<0) break;
-            while(pos>=0 && addr.count(postorder[pos])) pos--;
+            while(pos>=0 && addr[postorder[pos]]) pos--;
             if(pos<0) break;
 
             TreeNode* temp=new TreeNode(postorder[pos]);
