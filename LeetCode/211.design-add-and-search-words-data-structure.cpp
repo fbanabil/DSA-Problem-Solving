@@ -33,7 +33,7 @@ class WordDictionary {
 
         return node;
     }
-    
+
 public:
     WordDictionary() {
         root=new Node('r');
@@ -46,7 +46,7 @@ public:
             Node* child=isChild(it,word[i]);
             if(child==nullptr)
             {
-                Node* temp=new Node(word[i]);
+                Node* temp=newNode(word[i]);
                 it->childs.push_back(temp);
                 it=temp;
             }
