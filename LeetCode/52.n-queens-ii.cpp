@@ -10,65 +10,47 @@ typedef long long ll;
 
 // @lc code=start
 class Solution {
-    static constexpr int directions[8][2]={{1,0},{0,1},{-1,0},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
-
-    void blockAll(vector<vector<int>>& blc, int i, int j) 
+    void flag(const int& i, const int& j, const int& n,const bool& f,bool* rowBlock,bool* colBlock,bool* diagBlock,bool* rDiagBlock) 
     {
-        int n=blc.size();
-        blc[i][j]++;
-        for(const auto& k:directions) 
-        {
-            int p=i+k[0], q=j+k[1];
-            while(p>=0 && p<n && q>=0 && q<n) 
-            {
-                blc[p][q]++;
-                p+=k[0];
-                q+=k[1];
-            }
-        }
+        rowBlock[i]=f;
+        colBlock[j]=f;
+        int f1=i+j,f2=n+i-j-1;
+        diagBlock[f1]=f;
+        rDiagBlock[f2]=f;
     }
 
-    void unBlockAll(vector<vector<int>>& blc, int i, int j) 
+    
+    void tryPlace(const int& i, const int& j, const int& n,bool* rowBlock,bool* colBlock,bool* diagBlock,bool* rDiagBlock,int& ans) 
     {
-        int n= blc.size();
-        blc[i][j]--;
-        for(const auto& k:directions) 
-        {
-            int p=i+k[0], q=j+k[1];
-            while(p>=0 && p<n && q>=0 && q<n) 
-            {
-                blc[p][q]--;
-                p+=k[0];
-                q+=k[1];
-            }
-        }
-    }
-
-    void tryPlace(vector<vector<int>>& blc, int i, int& ans) 
-    {
-        int n=blc.size();
-        if(i==n) 
+        if(i>=n) 
         {
             ans++;
             return;
         }
 
-        for(int p=0;p<n;p++) 
+        for(int p=0;p<n;p++)
         {
-            if(blc[i][p]==0) 
+            int f1=i+p,f2=n+i-p-1;
+            if(!(rowBlock[i] || colBlock[p] || diagBlock[f1] || rDiagBlock[f2]))
             {
-                blockAll(blc,i,p);
-                tryPlace(blc,i+1,ans);
-                unBlockAll(blc,i,p);
+                flag(i,p,n,true,rowBlock,colBlock,diagBlock,rDiagBlock);
+                tryPlace(i+1,0,n,rowBlock,colBlock,diagBlock,rDiagBlock,ans);
+                flag(i,p,n,false,rowBlock,colBlock,diagBlock,rDiagBlock);
             }
         }
     }
 
 public:
     int totalNQueens(int n) {
-        vector<vector<int>> blocked(n,vector<int>(n,0));
         int ans=0;
-        tryPlace(blocked,0,ans);
+        bool rowBlock[n],colBlock[n],diagBlock[2*n-1],rDiagBlock[2*n-1];
+
+        memset(rowBlock, false, sizeof(rowBlock));
+        memset(colBlock, false, sizeof(colBlock));
+        memset(diagBlock, false, sizeof(diagBlock));
+        memset(rDiagBlock, false, sizeof(rDiagBlock));
+        
+        tryPlace(0,0,n,rowBlock,colBlock,diagBlock,rDiagBlock,ans);
         return ans;
     }
 };
