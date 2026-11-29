@@ -27,101 +27,71 @@ struct ListNode {
  * };
  */
 class Solution {
-    unordered_map<int,ListNode*> mp;
-
-    int indexify(ListNode* head)
-    {
-        int cnt=-1;
-        while(head!=nullptr)
-        {
-            mp[++cnt]=head;
-            head=head->next;
-        }
-        return cnt;
-    }    
-    void Assign(ListNode* &lastHead, ListNode* &leftNode, ListNode* &rightNode,int &index, bool lf=false)
-    {
-        if(lf)
-        {
-            lastHead=leftNode;
-            mp[index]=lastHead;
-            leftNode=leftNode->next;
-        }
-        else
-        {
-            lastHead=rightNode;
-            mp[index]=lastHead;
-            rightNode=rightNode->next;
-        }        
-    }
-
-    void mapIndex(int l,int h)
-    {
-        for(int i=l;i<=h;i++)
-        {
-            if(mp[i+1]) mp[i]->next=mp[i+1];
-        }
-    }
-    
-    void dev_conquer(int l, int h)
-    {
-        if(l==h) return;
-
-        int mid=l+(h-l)/2;
-
-        dev_conquer(l,mid);
-        dev_conquer(mid+1,h);
-
-        ListNode* last=(l-1>=0)?mp[l-1]:nullptr,* Later=(mp.count(h+1))?mp[h+1]:nullptr;
-
-        int left=l,right=mid+1;
-        ListNode* leftNode=mp[left],*rightNode=mp[right];
-        mp[mid]->next=nullptr,mp[h]->next=nullptr;
-
-        ListNode* lastHead=nullptr;
-        
-        for(int index=left;index<=h;index++)
-        {
-            if(lastHead==nullptr)
-            {
-                if(rightNode==nullptr || (leftNode->val<=rightNode->val)) 
-                {
-                    Assign(lastHead,leftNode,rightNode,index,true);
-                }
-                else  
-                {
-                    Assign(lastHead,leftNode,rightNode,index);
-                }
-                continue;
-            }
-
-            if(leftNode==nullptr)
-            {
-                Assign(lastHead,leftNode,rightNode,index);
-            }
-            else if(rightNode==nullptr)
-            {
-                Assign(lastHead,leftNode,rightNode,index,true);
-            }
-            else 
-            {
-                if(leftNode->val<=rightNode->val) Assign(lastHead,leftNode,rightNode,index,true);
-                else Assign(lastHead,leftNode,rightNode,index);
-            }
-
-        }
-        if(last!=nullptr) last->next=mp[l];
-        mp[h]->next=Later;
-        mapIndex(l,h);
-    }
-
 public:
     ListNode* sortList(ListNode* head) {
         if(head==nullptr) return head;
-        ListNode* node=head;
-        int mxIndex=indexify(node);
-        dev_conquer(0,mxIndex);
-        return mp[0];
+        if(head->next==nullptr) return head;
+
+        ListNode* start=head, *half=head, *full=head->next;
+        while(full->next!=nullptr && full->next->next!=nullptr)
+        {
+            half=half->next;
+            full=full->next->next;
+        }
+
+        ListNode* nextStart=half->next;
+        half->next=nullptr;
+
+        ListNode* left=sortList(start);
+        ListNode* right=sortList(nextStart);
+
+        if(right==nullptr) return start;
+        else if(left==nullptr) return nextStart;
+        else
+        {
+            ListNode* newStart;
+
+            if(left->val<=right->val)
+            {
+                newStart=left;
+                left=left->next;
+            }
+            else
+            {
+                newStart=right;
+                right=right->next;
+            }
+            ListNode* tail=newStart;
+            while(left!=nullptr && right!=nullptr)
+            {
+                if(left->val<=right->val)
+                {
+                    tail->next=left;
+                    tail=tail->next;
+                    left=left->next;
+                }
+                else
+                {
+                    tail->next=right;
+                    tail=tail->next;
+                    right=right->next;
+                }
+            }
+            while(left!=nullptr)
+            {
+                tail->next=left;
+                left=left->next;
+                tail=tail->next;
+            }
+            while(right!=nullptr)
+            {
+                tail->next=right;
+                right=right->next;
+                tail=tail->next;
+            }
+
+            return newStart;
+        }
     }
 };
 // @lc code=end
