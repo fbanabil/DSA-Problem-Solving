@@ -11,16 +11,25 @@ using namespace std;
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int ans=-1;
-        for(int i=0;i<nums.size();i++)
+        int l=0,h=nums.size()-1,m;
+        while(l<=h)
         {
-            if(nums[i]==target)
+            m=l+(h-l)/2;
+            cout<<m<<"\n";
+            if(nums[m]==target) return m;
+            
+            if(nums[m]>=nums[l])
             {
-                ans=i;
-                break;
+                if(target>=nums[l] && target<=nums[m]) h=m-1;
+                else l=m+1;
+            }
+            else
+            {
+                if(target>=nums[l] || target<=nums[m]) h=m-1;
+                else l=m+1;
             }
         }
-        return ans;
+        return -1;
     }
 };
 // @lc code=end
