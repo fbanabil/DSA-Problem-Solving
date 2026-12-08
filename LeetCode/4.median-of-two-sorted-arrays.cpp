@@ -28,7 +28,7 @@ class Solution {
         }
     }
 
-    pair<pair<int,int>,pair<int,int>> Range(vector<int>& nums, int val)
+    pair<pair<int,int>,pair<int,int>> Range(vector<int>& nums, int &val)
     {
         int l=0,h=(int)nums.size()-1,m,r1=-1,r2=-1,cll=-1,clr=-1;
         while(l<=h)
@@ -99,7 +99,7 @@ public:
 
         if(n1==0) return (n%2)?nums2[needToFindIndex]:(double(nums2[needToFindIndex]+nums2[needToFindIndex+1]))/2;
         if(n2==0) return (n%2)?nums1[needToFindIndex]:double((nums1[needToFindIndex]+nums1[needToFindIndex+1]))/2;
-        if(n==2) return (nums1[0]+nums2[0])/2.0;
+        if(n==2) return double(nums1[0]+nums2[0])/2;
 
         if(nums1[n1-1]<=nums2[0])
         {
@@ -118,7 +118,7 @@ public:
         int sna=median(nums1,nums2,needToFindIndex);
         if(sna==10000000) sna=median(nums2,nums1,needToFindIndex);
 
-        return (ans+sna)/2.0;
+        return double(ans+sna)/2;
     }
 };
 // @lc code=end
