@@ -10,15 +10,21 @@ typedef long long ll;
 
 // @lc code=start
 class Solution {
-
 public:
     int findMaximizedCapital(int k, int w, vector<int>& profits, vector<int>& capital) {
+        if(*max_element(capital.begin(),capital.end())<=w)
+        {
+            nth_element(profits.begin(),profits.begin()+k,profits.end(),greater<>{});
+            return accumulate(profits.begin(),profits.begin()+k,w);   
+        }
+
         int n=capital.size();
         vector<pair<int,int>> caps(n);
         for(int i=0;i<n;i++)
         {
             caps[i]={capital[i],i};
         }
+        
         sort(caps.begin(),caps.end());
         
         priority_queue<int> q;
