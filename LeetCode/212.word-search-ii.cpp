@@ -10,109 +10,60 @@ typedef long long ll;
 
 
 // @lc code=start
-
-struct Node
+struct TrieNode
 {
-    char val;
-    vector<Node*> neighbours;
-    Node(char x):val(x){}
+    TrieNode* childs[26]={nullptr};
+    string word=""; 
 };
-
 class Solution {
-    unordered_set<string> have;
-    void createNodes(vector<vector<char>>& board, unordered_map<char,vector<Node*>> &ump,map<pair<int,int>,Node*>& Nd)
+    TrieNode* root=new TrieNode();
+    vector<pair<int,int>> dirs={{1,0},{0,1},{-1,0},{0,-1}};
+    vector<string> ans;
+    void insert(string& s)
     {
-        int n=board.size(),m=board[0].size();
-        for(int i=0;i<n;i++)
+        TrieNode* temp=root;
+        for(char c:s)
         {
-            for(int j=0;j<m;j++)
-            {   
-                Node* newNd=new Node(board[i][j]);
-                ump[board[i][j]].push_back(newNd);
-                Nd[{i,j}]=newNd;
-            }
-            
-        }
-    }
-
-    void setNeighbours(vector<vector<char>>& board, map<pair<int,int>,Node*>& Nd)
-    {
-        int n=board.size(),m=board[0].size();
-        for(int i=0;i<n;i++)
-        {
-            for(int j=0;j<m;j++)
+            if(temp->childs[c-'a']==nullptr) 
             {
-                if(i-1>=0) Nd[{i,j}]->neighbours.push_back(Nd[{i-1,j}]);
-                if(i+1<n) Nd[{i,j}]->neighbours.push_back(Nd[{i+1,j}]);
-                if(j-1>=0) Nd[{i,j}]->neighbours.push_back(Nd[{i,j-1}]);
-                if(j+1<m) Nd[{i,j}]->neighbours.push_back(Nd[{i,j+1}]);
+                temp->childs[c-'a']=new TrieNode();
             }
+            temp=temp->childs[c-'a'];
         }
+        temp->word=s;
     }
 
 
-    bool possible(string& word, unordered_map<Node*,bool> &vis, Node* pr, int in=1)
+    void find(int i, int j, vector<vector<char>>& board, TrieNode* node)
     {
-        if(in>=word.size()) 
+        if(board[i][j]=='#' || node->childs[board[i][j]-'a']==nullptr) return;
+        int c=board[i][j]-'a';
+        if(node->childs[c]->word!="") 
         {
-            have.insert(word);
-            return true;
+            ans.push_back(node->childs[c]->word);
+            node->childs[c]->word="";
         }
-        if(pr==nullptr) return false;
-        bool ret=false;
-        for(auto i:pr->neighbours)
-        {   
-            if(!vis[i] && i->val==word[in])
+        int n=board.size(),m=board[0].size();
+        board[i][j]='#';
+        for(auto [p,q]:dirs)
+        {
+            int ni=i+p,nj=j+q;
+            if(ni>=0 && ni<n && nj>=0 && nj<m)
             {
-                vis[i]=true;
-                ret=ret||possible(word,vis,i,in+1);
-                vis[i]=false;
+                find(ni,nj,board,node->childs[c]);
             }
         }
-        if(ret==true) have.insert(word.substr(0,in));
-        return ret;
+        board[i][j]=char(c+'a');
     }
+
 public:
     vector<string> findWords(vector<vector<char>>& board, vector<string>& words) {
-        vector<string> ans;
-
+        for(auto i:words) insert(i);
         int n=board.size(),m=board[0].size();
-
-        unordered_map<char,vector<Node*>> ump;
-        map<pair<int,int>,Node*> Nd;
-
-        createNodes(board,ump,Nd);
-        setNeighbours(board,Nd);
-
-        // for(int i=0;i<n;i++)
-        // {
-        //     for(int j=0;j<m;j++)
-        //     {
-        //         cout<<Nd[{i,j}]->val<<" -> ";
-        //         for(auto p:Nd[{i,j}]->neighbours) cout<<p->val<<" ";
-        //         cout<<"\n";
-        //     }
-        // }
-
-
-        for(auto i:words)
+        for(int i=0;i<n;i++)
         {
-            if(have.count(i))
-            {
-                ans.push_back(i);
-                continue;
-            }
-            bool pos=false;   
-            unordered_map<Node*,bool> vis;
-            for(auto j:ump[i[0]]) 
-            {           
-                vis[j]=true;
-                pos=pos||possible(i,vis,j);
-                vis[j]=false;
-            }
-            if(pos) ans.push_back(i);
+            for(int j=0;j<m;j++) find(i,j,board,root);   
         }
-
         return ans;
     }
 };
