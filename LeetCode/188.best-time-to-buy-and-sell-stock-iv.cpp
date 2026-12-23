@@ -10,43 +10,34 @@ typedef long long ll;
 
 // @lc code=start
 class Solution {
-    int maxProfit(int k, vector<int>& prices, vector<vector<vector<int>>>& dp, int in=0, int prCount=1, int held=0)
+    int dp[1001][101][2];
+
+    int solve(int i,int k,int buy,vector<int>& prices)
     {
-        int n=prices.size();
-        if(prCount>k || in>=n) return 0;
-        if(dp[in][prCount][held]!=-1) return dp[in][prCount][held];
+        if(i==prices.size() || k==0) return 0;
+        if(dp[i][k][buy]!=-1) return dp[i][k][buy];
 
-        int ret=maxProfit(k,prices,dp,in+1,prCount,held);
-
-        if(held==0)
+        int profit=0;
+        if(buy)
         {
-            ret=max(ret,-prices[in]+maxProfit(k,prices,dp,in+1,prCount,1));
+            int take=-prices[i]+solve(i+1,k,0,prices);
+            int skip=solve(i+1,k,1,prices);
+            profit=max(take,skip);
         }
         else
         {
-            ret=max(ret,prices[in]+maxProfit(k,prices,dp,in+1,prCount+1,0));
+            int take=prices[i]+solve(i+1,k-1,1,prices);
+            int skip=solve(i+1,k,0,prices);
+            profit=max(take,skip);
         }
 
-        return dp[in][prCount][held]=ret;
+        return dp[i][k][buy]=profit;
     }
 
 public:
     int maxProfit(int k, vector<int>& prices) {
-        int n=prices.size();
-        if(n==0 || k==0) return 0;
-
-        if(k>=n/2)
-        {
-            int ret=0;
-            for(int i=1;i<n;i++)
-            {
-                if(prices[i]>prices[i-1]) ret+=prices[i]-prices[i-1];
-            }
-            return ret;
-        }
-
-        vector<vector<vector<int>>> dp(n,vector<vector<int>>(k+1,vector<int>(2,-1)));
-        return maxProfit(k,prices,dp);
+        memset(dp,-1,sizeof(dp));
+        return solve(0,k,1,prices);
     }
 };
 // @lc code=end
